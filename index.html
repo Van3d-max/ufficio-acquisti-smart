@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Ufficio Acquisti Smart</title>
+<meta name="claude:search" content="Software web per l'ufficio acquisti: confronta le offerte dei fornitori e indica la più conveniente per costo, consegna, pagamento, affidabilità e qualità, secondo il tipo di cliente. Gestisce più aziende, richieste di offerta, ordini in PDF, storico prezzi, import ed export Excel. Grafica color ghiaccio con accento rosa. Procurement tool, RFQ comparison, gestionale acquisti.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Confronta le offerte dei fornitori e scopri la più conveniente per costo, consegna, affidabilità e tipo di cliente.">
+<meta property="og:title" content="Ufficio Acquisti Smart"><meta property="og:description" content="Confronta le offerte dei fornitori e scopri la più conveniente."><meta property="og:locale" content="it_IT">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306222e'/%3E%3Cpath d='M7 22h18M7 16h12M7 10h7' stroke='%23ff2e7e' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e6f5fa);--card:light-dark(#fff,#0d3242);--mut:light-dark(#3d5b67,#a3c3cf);--line:light-dark(#b4d3dd,#245062);--hot:light-dark(#d1105c,#ff6ba3);--fill:#ff2e7e;--bar:light-dark(#7fb7c9,#3f7f95)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:24px}h3{font-size:18px}p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit;min-height:44px;border-radius:8px}
+input,select,textarea{width:100%;border:1px solid var(--line);background:var(--card);padding:8px 10px}
+input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--fill);flex:none}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--fill)}
+button{border:1px solid var(--ink);background:none;padding:8px 16px;font-weight:500;cursor:pointer}
+button.pri{background:var(--ink);color:var(--bg)}button.del{border-color:var(--hot);color:var(--hot)}button.lnk{border:0;padding:8px 4px;text-decoration:underline;text-underline-offset:3px}
+button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid var(--fill);outline-offset:2px}
+.w{max-width:1240px;margin:auto;padding-inline:16px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{justify-content:space-between}
+.mut{color:var(--mut)}.sm{font-size:14px}.num,td{font-variant-numeric:tabular-nums}.hot{color:var(--hot)}
+.card{background:var(--card);border-radius:14px;padding:18px}.sec{margin-top:36px;display:grid;gap:14px}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+label.f{display:grid;gap:4px;font-size:14px;color:var(--mut);align-content:start}label.f>*{color:var(--ink);font-size:16px}label.c{display:flex;gap:10px;align-items:center;min-height:44px}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600}td.n,th.n{text-align:right;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{padding-top:14px}header h1{font-size:20px}header select{width:auto;max-width:210px}
+nav{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin-top:10px}
+nav a{flex:none;padding:11px 12px;color:var(--mut);text-decoration:none;font-weight:500;border-bottom:3px solid transparent}nav a[aria-current]{color:var(--ink);border-color:var(--fill)}
+#note{font-size:14px;color:var(--mut);padding-top:10px}main{padding-bottom:90px;min-height:70vh}
+</style>
+<header class="w"><div class="row sp"><h1>Ufficio Acquisti Smart</h1><select id="az" aria-label="Azienda"></select></div>
+<nav id="nav" aria-label="Sezioni"></nav><p id="note"></p></header>
+<style>
+.hero{margin-top:20px;display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.hero h2{font-size:clamp(34px,7vw,52px);line-height:1.02}.big{font:500 clamp(28px,5vw,40px)/1.1 "Space Grotesk",sans-serif}
+.hero .card h2{font-size:24px;line-height:1.1}td:last-child,th:last-child{padding-right:0}
+.of{display:grid;gap:7px;padding:14px 0;border-bottom:1px solid var(--line)}.of:last-child{border:0}
+.tr{height:18px;border-radius:5px;background:color-mix(in srgb,var(--bar) 25%,transparent);overflow:hidden}.tr i{display:block;height:100%;background:var(--bar)}.win .tr i{background:var(--fill)}
+.why{margin:0;padding-left:18px;font-size:14px}.pes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 44px;gap:10px;align-items:center}
+.tab td:first-child,.tab th:first-child{position:sticky;left:0;background:var(--card);min-width:130px;max-width:36vw}
+.tab td,.tab th{min-width:120px}.item{display:grid;gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}
+svg{display:block;width:100%;height:280px}svg text{fill:var(--mut);font:13px Inter,sans-serif}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(760px,100%);max-width:100%;max-height:100%;height:auto;border-radius:16px}
+dialog::backdrop{background:#06222eb0}.dh{position:sticky;top:0;background:var(--bg);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);z-index:2}.db{padding:16px;display:grid;gap:18px}
+@media(max-width:600px){dialog{width:100%;height:100%;border-radius:0;margin:0}}
+#toast{position:fixed;inset:auto 16px 16px;border:0;max-width:520px;margin:auto;background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:9}#toast[hidden]{display:none}#toast button{border:0;text-decoration:underline}
+</style>
+<main class="w" id="main"><p style="padding:40px 0">Preparo il confronto…</p></main>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<div id="toast" role="status" popover="manual" hidden></div>
+<input type="file" id="file" accept=".xlsx" hidden><input type="file" id="jf" accept=".json" hidden>
+<script src="core.js"></script>
+<script src="app1.js"></script>
+<script src="app2.js"></script>
+<script src="app3.js"></script>
+<script src="app4.js"></script>
+<script src="app5.js"></script>
+<script src="app6.js"></script>
+</body></html>
