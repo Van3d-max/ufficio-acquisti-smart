@@ -4,6 +4,8 @@ Programma web per l'ufficio acquisti: confronta le offerte dei fornitori e indic
 
 Sito online: https://ufficio-acquisti-55z.pages.dev
 
+Simulazione pronta con 4 flight controller: https://ufficio-acquisti-55z.pages.dev/?demo=fc#riepilogo
+
 ## Funzioni
 
 - Confronto offerte con costo reale: sconti, trasporto, dazi, cambio, ordine minimo, prezzi per quantità
@@ -30,6 +32,7 @@ I dati restano nel browser di chi usa la pagina: non c'è un server né un accou
 | `app1.js` | Dati di esempio, apertura e salvataggio aziende |
 | `app2.js` | Schermata Confronto |
 | `app3.js` | Ordini, Fornitori, Clienti, Storico, Azienda |
+| `demo-fc.js` | Simulazione con 4 flight controller |
 | `riepilogo.js` | Tabella Riepilogo acquisti ed export |
 | `app4.js` | Finestre di modifica e testo per i fornitori |
 | `app5.js` | Pulsanti ed export Excel |

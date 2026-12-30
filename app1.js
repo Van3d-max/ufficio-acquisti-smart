@@ -20,8 +20,10 @@ function demo(){
 function mkOrd(D,r,x,num,data){return{id:uid(),num,data,rfqId:r.id,rfqNum:r.num,fornId:x.f.id,forn:{nome:x.f.nome,email:x.f.email||'',piva:x.f.piva||'',indirizzo:x.f.indirizzo||''},rif:x.o.rif||'',righe:x.righe.map(w=>({cod:w.a.cod,desc:w.a.desc,um:w.a.um,q:w.q,p:w.p,t:w.t})),
  tot:{merce:x.merce,sconto:x.sconto,tr:x.tr,im:x.im,al:x.al,dazi:x.dazi,tot:x.tot,iva:x.iva},valuta:x.o.valuta||'EUR',cambio:x.o.cambio??null,pagamento:N(x.o.pagamento),garanzia:N(x.o.garanzia),consPrev:piu(data,x.o.consegna),stato:'Da inviare',dataEff:'',reso:false,note:''}}
 
-let D=null,db=null,dl=null,aziende=[],cur='demo',view='confronto',rid=null,ready=true,demoD=null,unsub=[],dlg=null,artSel='',chat='',msgErr='',loadT;
-const isDemo=()=>cur==='demo',pend={},base=()=>'aziende/'+cur;
+let D=null,db=null,dl=null,aziende=[],cur='demo',view='confronto',rid=null,ready=true,demoD={},unsub=[],dlg=null,artSel='',chat='',msgErr='',loadT;
+// aziende di prova: i dati si creano all'apertura e non vengono salvati
+const DEMO={demo:{nome:'Azienda DEMO',dati:demo}};
+const isDemo=()=>cur in DEMO,pend={},base=()=>'aziende/'+cur;
 const find=(c,id)=>c==='az'?D.az:D[c].find(x=>x.id===id);
 
 // salvataggio: una scrittura alla volta per documento
@@ -34,7 +36,7 @@ async function flush(path){const p=pend[path];if(!p||p.busy)return;p.busy=true;l
  delete pend[path];note()}
 const ord=()=>{D.rfq.sort((a,b)=>(b.data||'').localeCompare(a.data||'')||(b.num||'').localeCompare(a.num||''));D.ordini.sort((a,b)=>(b.data||'').localeCompare(a.data||'')||(b.num||'').localeCompare(a.num||''));for(const c of['fornitori','clienti','tipi'])D[c].sort((a,b)=>(a.nome||'').localeCompare(b.nome||''))};
 function apri(id){unsub.forEach(f=>f());unsub=[];clearTimeout(loadT);cur=id;rid=null;artSel='';if($('dlg').open)$('dlg').close();dlg=null;try{localStorage.setItem('ua-az',id)}catch{}
- if(id==='demo'){D=demoD??=demo();ord();ready=true;return render()}
+ if(id in DEMO){D=demoD[id]??=DEMO[id].dati();ord();ready=true;return render()}
  D={az:aziende.find(a=>a.id===id),tipi:[],clienti:[],fornitori:[],rfq:[],ordini:[]};ready=false;msgErr='';const got=new Set;
  loadT=setTimeout(()=>{msgErr='Connessione lenta: i dati potrebbero non essere aggiornati.';note()},10000);
  const mine=D;for(const c of COL)unsub.push(db.collection(`aziende/${id}/${c}`).onSnapshot(s=>{if(D!==mine)return;

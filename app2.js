@@ -8,7 +8,7 @@ const btn=(a,l,cls='',i='',j='')=>`<button type="button" data-a="${a}" data-i="$
 
 function note(){$('note').textContent=msgErr||(isDemo()?'Dati di esempio: qui le modifiche non vengono conservate. Per lavorare sul serio crea la tua azienda.':!ready?'Carico i dati…':'')}
 function render(){const ae=document.activeElement,keep=$('main').contains(ae)?ae.id:'';
- $('az').innerHTML=[{id:'demo',nome:'Azienda DEMO'},...aziende].map(a=>`<option value="${esc(a.id)}" ${a.id===cur?'selected':''}>${esc(a.nome||'Senza nome')}</option>`).join('')+(db?'<option value="+">+ Nuova azienda</option>':'');
+ $('az').innerHTML=[...Object.entries(DEMO).map(([id,d])=>({id,nome:d.nome})),...aziende].map(a=>`<option value="${esc(a.id)}" ${a.id===cur?'selected':''}>${esc(a.nome||'Senza nome')}</option>`).join('')+(db?'<option value="+">+ Nuova azienda</option>':'');
  $('nav').innerHTML=VIEWS.map(([k,l])=>`<a href="#${k}" ${k===view?'aria-current="page"':''}>${l}</a>`).join('');note();
  const sx=[...$('main').querySelectorAll('.scroll')].map(e=>e.scrollLeft);
  $('main').innerHTML=ready?({confronto:vConf,riepilogo:vRiep,ordini:vOrd,fornitori:vForn,clienti:vCli,storico:vSto,azienda:vAz})[view]():'<p style="padding:40px 0">Carico i dati dell’azienda…</p>';
