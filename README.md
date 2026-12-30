@@ -7,9 +7,10 @@ Sito online: https://ufficio-acquisti-55z.pages.dev
 ## Funzioni
 
 - Confronto offerte con costo reale: sconti, trasporto, dazi, cambio, ordine minimo, prezzi per quantità
+- Riepilogo acquisti: tutte le richieste in una sola tabella, con prezzi per fornitore, offerta consigliata, totale, filtro per data ed export Excel
 - Tipi di cliente con ricarico, sconto, priorità e requisiti propri
 - Ordini in PDF, storico prezzi, testo della richiesta ai fornitori
-- Import ed export Excel
+- Import ed export Excel, anche di più file insieme
 - Più aziende, con dati separati
 
 ## Avvio
@@ -29,6 +30,7 @@ I dati restano nel browser di chi usa la pagina: non c'è un server né un accou
 | `app1.js` | Dati di esempio, apertura e salvataggio aziende |
 | `app2.js` | Schermata Confronto |
 | `app3.js` | Ordini, Fornitori, Clienti, Storico, Azienda |
+| `riepilogo.js` | Tabella Riepilogo acquisti ed export |
 | `app4.js` | Finestre di modifica e testo per i fornitori |
 | `app5.js` | Pulsanti ed export Excel |
 | `app6.js` | Import Excel, PDF, avvio |

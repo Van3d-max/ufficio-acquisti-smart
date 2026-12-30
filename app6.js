@@ -44,7 +44,9 @@ document.addEventListener('change',e=>{const t=e.target;
  if(t.id==='az'){if(t.value==='+'){view='azienda';location.hash='azienda';render();$('nan')?.focus()}else apri(t.value)}
  else if(t.id==='rs'){rid=t.value;render()}else if(t.id==='as'){artSel=t.value;render()}else if(t.id==='cf'){dlg.sub=t.value;disegna()}
  else if(t.id==='jf'&&t.files[0])t.files[0].text().then(x=>{PUB.ripristina(x);toast('Copia ripristinata: scegli l’azienda in alto')}).catch(()=>toast('Questo file non è una copia valida.'))
- else if(t.id==='file'&&t.files[0])importa(t.files[0]).catch(()=>toast('File non leggibile: serve un Excel .xlsx.'))});
+ else if(t.id==='file'&&t.files.length)importaTutti([...t.files])});
+// più file insieme: uno alla volta, in ordine di nome
+async function importaTutti(l){const no=[];l.sort((a,b)=>b.name.localeCompare(a.name));for(const f of l)try{await importa(f)}catch{no.push(f.name)}if(no.length)toast('Non leggibili: '+no.join(', '));else if(l.length>1){toast(l.length+' file importati. Controlla i dati.');location.hash='riepilogo'}}
 $('dlg').addEventListener('close',()=>{const d=dlg;dlg=null;$('dlg').innerHTML='';if(d&&find(d.c,d.id)&&d.t!=='chiedi')save(d.c,find(d.c,d.id));else render()});
 const via=()=>{const h=location.hash.slice(1);view=VIEWS.some(v=>v[0]===h)?h:'confronto';render();scrollTo(0,0)};
 let gw=0;addEventListener('resize',()=>{if(innerWidth!==gw){gw=innerWidth;if(view==='storico'&&ready)grafico()}});
