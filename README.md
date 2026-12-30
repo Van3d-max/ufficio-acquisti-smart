@@ -9,7 +9,7 @@ Simulazione pronta con 4 flight controller: https://ufficio-acquisti-55z.pages.d
 ## Funzioni
 
 - Confronto offerte con costo reale: sconti, trasporto, dazi, cambio, ordine minimo, prezzi per quantità
-- Riepilogo acquisti: tutte le richieste in una sola tabella, con prezzi per fornitore, offerta consigliata, totale, filtro per data ed export Excel
+- Riepilogo acquisti: tutti gli acquisti affiancati in una sola tabella con ogni voce di costo e i totali, più i prezzi per negozio, filtro per data ed export Excel
 - Tipi di cliente con ricarico, sconto, priorità e requisiti propri
 - Ordini in PDF, storico prezzi, testo della richiesta ai fornitori
 - Import ed export Excel, anche di più file insieme
